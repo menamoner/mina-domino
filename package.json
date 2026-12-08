@@ -1,0 +1,22 @@
+{
+  "name": "mina-domino",
+  "version": "1.0.0",
+  "description": "Mina Domino",
+  "author": "Mina",
+  "main": "main.js",
+  "dependencies": {
+    "@capacitor/core": "^6.0.0",
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/android": "^6.0.0"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.0.0"
+  },
+  "build": {
+    "appId": "com.mina.domino",
+    "productName": "Mina Domino",
+    "files": ["main.js", "www/**/*"],
+    "win": { "target": "portable", "artifactName": "Mina-Domino.exe" }
+  }
+}
