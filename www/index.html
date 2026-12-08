@@ -50,6 +50,8 @@ body:before{content:"";position:fixed;inset:0;background:repeating-radial-gradie
 .box select,.box input[type=range]{min-width:110px}
 .box select{padding:4px;border-radius:6px}
 .logo{font:900 38px Georgia,serif;letter-spacing:2px;color:#ffd54a;text-shadow:0 3px 0 #7a5a00;margin-bottom:6px}
+.cp{opacity:.85;font-size:13px}
+.wa{display:inline-block;margin-top:8px;padding:7px 16px;border-radius:20px;background:#25d366;color:#053b1a;font-weight:800;text-decoration:none;direction:ltr}
 .bs{display:flex;gap:10px;justify-content:center;margin-top:14px}
 .btn{padding:10px 22px;border:0;border-radius:12px;font:700 16px Tahoma,system-ui;color:#3a2a00;background:linear-gradient(#ffe27a,#d4a017);box-shadow:0 3px 0 #7a5a00;cursor:pointer}
 .btn:active{transform:translateY(2px);box-shadow:0 1px 0 #7a5a00}
@@ -96,7 +98,7 @@ const newG=()=>({hand:[[],[]],yard:[],arms:{L:[],R:[],U:[],D:[]},cur:{L:.5,R:.5,
 G=newG();
 const DIR={R:[1,0],L:[-1,0],D:[0,1],U:[0,-1]};
 const endVal=a=>G.arms[a].length?G.arms[a][G.arms[a].length-1].out:G.sp.a;
-const fits=(t,a)=>{const e=endVal(a);return t.a===e||t.b===e};
+const fits=(t,a)=>{if(nOpen()<4&&G.arms[a].length)return 0;const e=endVal(a);return t.a===e||t.b===e};
 const legal=p=>{const m=[];for(const t of G.hand[p])for(const a of'LRUD')if(fits(t,a))m.push({t,arm:a});return m};
 function entryFor(arm,t,e){const dbl=t.a===t.b,inA=t.a===e,ext=dbl?1:2,c=G.cur[arm]+ext/2,d=DIR[arm];
  const ang=dbl?(arm=='L'||arm=='R'?90:0):{R:inA?0:180,L:inA?180:0,D:inA?90:270,U:inA?270:90}[arm];
@@ -144,7 +146,7 @@ function pop(txt,x,y,c){const e=document.createElement('div');e.className='fl '+
 const msg=s=>{const e=$('#msg');e.textContent=s;e.className='';void e.offsetWidth;e.className='on'};
 function modal(h,btns){const m=$('#md');m.innerHTML='<div class=box>'+h+'<div class=bs></div></div>';const bs=m.querySelector('.bs');for(const[l,f]of btns){const b=document.createElement('button');b.className='btn';b.textContent=l;b.onclick=()=>{m.style.display='none';if(f)f()};bs.appendChild(b)}m.style.display='flex'}
 /* ---------- human input ---------- */
-function human(){return new Promise(r=>{G.pick=r;G.pl=new Set(legal(0).map(m=>m.t));msg('دورك: اختار ورقة');lay()})}
+function human(){return new Promise(r=>{G.pick=r;G.pl=new Set(legal(0).map(m=>m.t));msg(nOpen()<4?'كمّل الصليب: ورقة على كل جهة':'دورك: اختار ورقة');lay()})}
 function finish(mv){const r=G.pick;G.pick=null;G.pl=null;G.sel=null;hideG();r(mv)}
 function showG(t,arms){hideG();for(const arm of arms){const el=document.createElement('div');el.className='g';ST.appendChild(el);el.onclick=()=>finish({t,arm});G.gh.push({el,en:entryFor(arm,t,endVal(arm))})}}
 function hideG(){G.gh.forEach(g=>g.el.remove());G.gh=[]}
@@ -231,7 +233,7 @@ function settings(){
  <label>اهتزاز <input id=ivb type=checkbox ${S.vib?'checked':''}></label>
  <label>الهدف <select id=it>${o([25,50,100,150],S.target)}</select></label>
  <label>الفايز ياخد كمان <input id=iw type=checkbox ${S.win?'checked':''}></label>
- <label>مرات السحب <select id=id>${o([1,2,3,4],S.draw)}</select></label>`,
+ <label>مرات السحب <select id=id>${o([1,2,3,4],S.draw)}</select></label><div class=ft><p class=cp>جميع الحقوق محفوظة</p><p class=cp>© Mina</p><a class=wa href="https://wa.me/201552327599" target="_blank" rel="noopener">WhatsApp 01552327599</a></div>`,
  [['تمام',null],['لعبة جديدة',newGame]]);
  $('#iv').oninput=e=>{S.vol=e.target.value/100;au();vol();save();SFX.clack()};
  $('#ion').onchange=e=>{S.on=e.target.checked?1:0;au();vol();save()};
@@ -241,8 +243,8 @@ function settings(){
  $('#id').onchange=e=>{S.draw=+e.target.value;save()}}
 lay();hud();
 modal(`<div class=logo>MINA DOMINO</div>
-<p>الدوبل الأعلى بيبدأ، وبيتفتح منه 4 أطراف زي الصليب.</p>
-<p>أول ما الصليب يكتمل: لو مجموع الأطراف الأربعة يقبل القسمة على 5، بتاخد المجموع ÷ 5 نقط.</p>
-<p>اللي يخلّص ورقه الأول، التاني بيتخصم منه مجموع ورقه ÷ 5.</p>`,
+<p>الدوبل الأعلى بيبدأ في النص، ولازم الصليب يكتمل الأول: ورقة فوق وتحت ويمين وشمال.</p>
+<p>بعد الصليب: لو مجموع الأطراف الأربعة يقبل القسمة على 5، بتاخد المجموع ÷ 5 نقط.</p>
+<p>اللي يخلّص ورقه الأول، التاني بيتخصم منه مجموع ورقه ÷ 5.</p><div class=ft><p class=cp>جميع الحقوق محفوظة</p><p class=cp>© Mina</p><a class=wa href="https://wa.me/201552327599" target="_blank" rel="noopener">WhatsApp 01552327599</a></div>`,
  [['ابدأ اللعب',()=>{au();newGame()}]]);
 </script></body></html>

@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Mina Domino",
   "author": "Mina",
+  "copyright": "Copyright (c) Mina. All rights reserved.",
   "main": "main.js",
   "dependencies": {
     "@capacitor/core": "^6.0.0",
@@ -16,6 +17,7 @@
   "build": {
     "appId": "com.mina.domino",
     "productName": "Mina Domino",
+    "copyright": "Copyright (c) Mina",
     "files": ["main.js", "www/**/*"],
     "win": { "target": "portable", "artifactName": "Mina-Domino.exe" }
   }
